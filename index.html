@@ -244,6 +244,20 @@ nav a:hover{color:var(--pink)}
 
 }
 
+.card.eliminated{
+ filter:grayscale(1);
+ opacity:.62;
+ border-color:#777;
+ animation:eliminationGlitch .35s steps(2,end) 2;
+}
+.card.eliminated .rank,.card.eliminated .score{color:#aaa}
+@keyframes eliminationGlitch{
+ 0%{transform:translateX(0);clip-path:inset(0)}
+ 25%{transform:translateX(-3px);clip-path:inset(15% 0 60% 0)}
+ 50%{transform:translateX(3px);clip-path:inset(55% 0 15% 0)}
+ 100%{transform:translateX(0);clip-path:inset(0)}
+}
+
 .card img{
 
  width:100%;
@@ -758,6 +772,12 @@ function getStatus(rank,t){
 
 }
 
+function toggleElimination(index){
+ const trainee=trainees[index];
+ trainee.eliminated=trainee.eliminated ? "" : "ELIMINATED";
+ render();
+}
+
 // ==================================
 
 // UPLOAD PHOTOS
@@ -830,7 +850,7 @@ function render(){
 
   cards.innerHTML+=`
 
-  <div class="card">
+  <div class="card ${t.eliminated ? "eliminated" : ""}">
 
    <img src="${photo}" alt="${t.name}">
 
@@ -845,6 +865,7 @@ function render(){
     <p>${t.nationality} | AGE ${t.age}</p>
 
     <button onclick="showProfile(${index})">VIEW PROFILE</button>
+    <button onclick="toggleElimination(${index})">${t.eliminated ? "RESTORE TRAINEE" : "ELIMINATE TRAINEE"}</button>
 
     <label class="upload" onclick="uploadImage(${index})">
 
@@ -934,7 +955,7 @@ function showProfile(index){
 
  ${t.roundScores.map((s,i)=>
 
- <p>ROUND ${i+1}: ${s} PTS</p>).join("")}
+ `<p>ROUND ${i+1}: ${s} PTS</p>`).join("")}
 
  <hr>
 
